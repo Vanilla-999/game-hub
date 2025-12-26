@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Hub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e2f;
+            color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #3a3a5c;
+            padding: 20px;
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .forum-section {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #2b2b40;
+            border-radius: 15px;
+        }
+        h2 { color: #ffcc00; }
+        p { line-height: 1.6; }
+        img { max-width: 100%; border-radius: 10px; margin: 10px 0; }
+        .post { border-top: 1px solid #444; padding-top: 10px; margin-top: 10px; }
+        .post-author { font-weight: bold; color: #00ffff; }
+        footer { text-align: center; padding: 15px; background: #3a3a5c; margin-top: 20px; }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+            border: none;
+        }
+        button {
+            background: #ffcc00;
+            color: #1e1e2f;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>Game Hub 🎮</header>
+
+<div class="forum-section">
+    <h2>Общие темы</h2>
+    <p>Пишите сюда свои посты!</p>
+
+    <div id="posts">
+        <div class="post">
+            <p class="post-author">Игрок1:</p>
+            <p>Привет, кто играет в CS2?</p>
+        </div>
+    </div>
+
+    <h3>Добавить новый пост</h3>
+    <input type="text" id="author" placeholder="Ваш ник">
+    <textarea id="message" placeholder="Ваш пост..."></textarea>
+    <button onclick="addPost()">Отправить</button>
+</div>
+
+<footer>
+    &copy; 2025 Game Hub | Все права защищены
+</footer>
+
+<script>
+function addPost() {
+    const author = document.getElementById('author').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if(author === '' || message === '') {
+        alert('Заполните все поля!');
+        return;
+    }
+
+    const postDiv = document.createElement('div');
+    postDiv.className = 'post';
+    postDiv.innerHTML = `<p class="post-author">${author}:</p><p>${message}</p>`;
+
+    document.getElementById('posts').appendChild(postDiv);
+
+    // Очистка полей
+    document.getElementById('author').value = '';
+    document.getElementById('message').value = '';
+}
+</script>
+
+</body>
+</html>
